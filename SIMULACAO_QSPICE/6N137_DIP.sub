@@ -1,0 +1,40 @@
+* =============================================================
+* 6N137 com a pinagem real do CI (DIP-8)
+*   1 NC1   2 A (anodo LED)   3 K (catodo LED)   4 NC4
+*   5 GND   6 VO (saida)      7 VE (enable)      8 VCC
+* Modelo interno: hughpyle/ASR33 (github.com/hughpyle/ASR33)
+* =============================================================
+.subckt 6N137_DIP 1 2 3 4 5 6 7 8
+* nos do modelo interno: A K S C V E
+X1 2 3 5 6 8 7 6N137
+* pinos NC sem ligacao interna (resistores altos so para nao flutuar)
+RNC1 1 5 1G
+RNC4 4 5 1G
+.ends
+
+.subckt 6N137 A K S C V E
+D1 A N001 LED
+C1 A K 1p
+V1 N001 K 0
+R2 ta S 100
+C2 ta S 200p
+B2 S ta I=table(I(V1), 0,0,2.5m,50m,15m, 55m)
+C10 A C 0.1p
+C11 K S 0.1p
+M1 C ga S S NMOS1
+C5 C ga 10p
+De1 E V Dd1
+R6 V E 6k
+R7 E S 100k
+B4 0 en I=table(V(E,S), 0,0,1.4,0,1.5, 1m)
+R4 en 0 1k
+R5 V S 1.5k
+C6 C S 10p
+C4 en 0 10p
+B3 S ga I=V(ta,s)*V(en)*10m
+R3 ga S 100
+C3 ga S 20p
+.model LED D(Is=1e-17 Rs=4 N=1.5 Eg=1.7 CJO=5p Tt=5n)
+.model NMOS1 NMOS(Vto=2 Kp=0.03 Rs=5 Rd=5 lambda=0.02)
+.model Dd1 D(Is=1e-7 Rs=10 Cjo=5p Tt=5n)
+.ends
