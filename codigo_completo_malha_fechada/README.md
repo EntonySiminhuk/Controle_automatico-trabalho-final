@@ -2,7 +2,7 @@
 
 Controle digital de um conversor Buck que deve seguir o **Sinal 6**: uma rampa que sobe de 6 V a 18 V em 19 ms e desce de 18 V a 6 V em 1 ms (50 Hz). A entrada é fixa em 24 V e a amostragem e o chaveamento são de 7,5 kHz.
 
-Esta pasta guarda o firmware da **malha fechada (PID)** e as ferramentas usadas para validar a medição e sintonizar o controlador no circuito real. O código de **malha aberta** que já funcionava continua em [`../codigo_principal`](../codigo_principal), sem alterações.
+Esta pasta guarda o firmware da **malha fechada (PID)** e as ferramentas usadas para validar a medição e sintonizar o controlador no circuito real. O código de **malha aberta** que já funcionava continua em [`../codigo_malha_aberta`](../codigo_malha_aberta), sem alterações.
 
 ---
 
